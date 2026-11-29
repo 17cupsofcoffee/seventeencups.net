@@ -1,4 +1,3 @@
-{% import "macros.html" as macros %}
 {% set is_homepage = current_path and current_path == "/" %}
 
 <!DOCTYPE html>
@@ -8,17 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ config.title }}</title>
+    <title>{% if page and page.title %}{{ page.title }} - {% endif %}{{ config.title }}</title>
     
-    <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
+    <meta name="description" content="{% if page and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
     <meta name="author" content="{{ config.author }}">
 
-    <meta property="og:title" content="{% if page.title %}{{ page.title }} - {% endif %}{{ config.title }}">
+    <meta property="og:title" content="{% if page and page.title %}{{ page.title }} - {% endif %}{{ config.title }}">
     <meta property="og:site_name" content="{{ config.title }}">
     <meta property="og:image" content="{{ get_url(path="favicon-256x256.png") }}">
     <meta property="og:type" content="website">
 
-    <meta name="twitter:title" content="{% if page.title %}{{ page.title }} - {% endif %}{{ config.title }}">
+    <meta name="twitter:title" content="{% if page and page.title %}{{ page.title }} - {% endif %}{{ config.title }}">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@17cupsofcoffee">
     <meta name="twitter:creator" content="@17cupsofcoffee">
@@ -63,7 +62,7 @@
                         You can find me around the web in various places:
                     </p>
 
-                    {{ macros::socials() }}
+                    {{ <socials list={config.extra.socials} /> }}
                 </div>
             </header>
         {% endif %}
@@ -83,7 +82,7 @@
         <main class="site-content" id="main-content">
             {% block content %}
                 {% set posts = get_section(path="posts/_index.md") %}
-                {{ macros::post_list(posts=posts.pages) }}
+                {{ <post_list posts={posts.pages} /> }}
             {% endblock content %}
         </main>
 

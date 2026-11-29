@@ -1,4 +1,4 @@
-{% macro post_list(posts) %}
+{% component post_list(posts) %}
     <div class="post-list">
         {% for page in posts %}
             <article class="post-summary">
@@ -26,14 +26,14 @@
             </article>
         {% endfor %}
     </div>
-{% endmacro post_list %}
+{% endcomponent post_list %}
 
-{% macro socials(invert=false) %}
+{% component socials(list, invert = false) %}
     <ul class="socials{% if invert %} invert{% endif %}">
-        {% for social in config.extra.socials %}
+        {% for social in list %}
         <li>
             <a href="{{ social.url }}">{{ social.name }}</a>
         </li>
         {% endfor %}
     </ul>
-{% endmacro socials %}
+{% endcomponent socials %}

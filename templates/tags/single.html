@@ -1,7 +1,6 @@
 {% extends "index.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
     <h1 class="page-heading">Posts tagged with '{{ term.name }}'</h1>
-    {{ macros::post_list(posts=term.pages) }}
+    {{ <post_list posts={term.pages} /> }}
 {% endblock content %}

@@ -1,5 +1,4 @@
 {% extends "index.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
     <div class="content">
@@ -8,7 +7,7 @@
             If you want to get in touch, you can find me on all of these sites:
         </p>
         
-        {{ macros::socials(invert=true) }}
+        {{ <socials list={config.extra.socials} invert={true} /> }}
 
         <p>
             I have a <a href="https://twitter.com/17cupsofcoffee">Twitter</a> too, but I'm not really active there any more.
